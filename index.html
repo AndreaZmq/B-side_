@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>另说 / B-Side Demo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;600;700&family=Noto+Sans+SC:wght@400;500;700;900&family=Noto+Serif+SC:wght@500;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <div class="phone-frame">
+      <header class="status-bar">
+        <span>9:41</span>
+        <span>另说</span>
+        <span>88%</span>
+      </header>
+
+      <main id="app" class="app"></main>
+
+      <nav class="bottom-nav">
+        <button class="nav-btn" data-nav="home">首页</button>
+        <button class="fab" data-nav="write" aria-label="开始写作">+</button>
+        <button class="nav-btn" data-nav="profile">我的</button>
+      </nav>
+    </div>
+  </div>
+
+  <template id="screen-landing">
+    <section class="screen landing">
+      <div class="splash-core">
+        <h1 class="splash-title">另说</h1>
+        <p class="splash-subtitle">B-side</p>
+      </div>
+      <div class="cta-group splash-cta">
+        <button class="enter-btn" data-go="home">进入</button>
+      </div>
+    </section>
+  </template>
+
+  <template id="screen-home">
+    <section class="screen home">
+      <div class="hero-panel">
+        <div>
+          <p class="eyebrow">今日热门</p>
+          <h2 class="hero-slogan">Every story has a B-side</h2>
+        </div>
+        <label class="search-box">
+          <input type="text" placeholder="搜索故事 / 关键词 / 视角" aria-label="搜索">
+        </label>
+      </div>
+
+      <section class="story-stack">
+        <article class="story-card featured" data-go="reader">
+          <div class="card-topline">
+            <span># 一个普通的雨天</span>
+            <span>已解锁</span>
+          </div>
+          <h3 class="serif-title">“我们最后一次见面”</h3>
+          <p>双面故事 / 2,614 人读过 / 318 票参与站队</p>
+          <div class="story-meta">
+            <span class="tag yellow">情绪温差 32%</span>
+            <span class="tag teal">重叠词 11 个</span>
+          </div>
+        </article>
+
+        <article class="story-card" data-go="reader-campus">
+          <div class="card-topline">
+            <span># 截然不同的第一印象呢</span>
+            <span>第三面已加入</span>
+          </div>
+          <h3 class="serif-title">“大学第一天，我们是怎么认识的？”</h3>
+          <p>双面 + 评判 / 1,108 人讨论中</p>
+        </article>
+
+        <article class="poem-entry" data-go="poem">
+          <div>
+            <p class="eyebrow">新玩法</p>
+            <h3>双盲诗</h3>
+            <p>灵感从来不是一个人的事</p>
+          </div>
+          <span>Try</span>
+        </article>
+      </section>
+    </section>
+  </template>
+
+  <template id="screen-write">
+    <section class="screen write">
+      <div class="page-head">
+        <button class="back-btn" data-go="home">←</button>
+        <div>
+          <p class="eyebrow">双盲编辑</p>
+          <h2 class="serif-title">我们的最后一次见面</h2>
+        </div>
+      </div>
+
+      <div class="invite-banner">
+        <div>
+          <strong>邀请链接已生成</strong>
+          <p>对方点击即可直接进入，无需注册</p>
+        </div>
+        <button class="chip-btn" data-copy="invite">复制链接</button>
+      </div>
+
+      <div class="blind-panel">
+        <div class="blind-header">
+          <div>
+            <p>你的进度</p>
+            <strong>428 字</strong>
+          </div>
+          <div>
+            <p>TA 的篇幅量级</p>
+            <strong>约 300-500 字</strong>
+          </div>
+        </div>
+
+        <div class="progress-compare">
+          <div>
+            <span>你</span>
+            <div class="progress-bar"><i style="width: 68%"></i></div>
+          </div>
+          <div>
+            <span>TA</span>
+            <div class="progress-bar muted"><i style="width: 54%"></i></div>
+          </div>
+        </div>
+
+        <label class="editor-card">
+          <span>你的版本</span>
+          <textarea id="storyInput">我记得那天他其实笑着的。我们在那家常去的面馆，他说"我觉得我们不太合适"，说完低头去喝汤。我没哭，只是觉得奇怪，这么重要的话怎么是在这里说的。走出去的时候外面在下小雨，他把伞递给我，我没接。我一直觉得，那天他看起来松了口气。</textarea>
+          <button class="image-insert-box" type="button">点击插入图片</button>
+        </label>
+
+        <div class="safety-row">
+          <div class="rule-pill">发布前任意一方可退出</div>
+          <div class="rule-pill">低于 150 字无法提交</div>
+        </div>
+      </div>
+
+      <div class="cta-group sticky">
+        <button class="secondary-btn" data-exit="true">退出且不发布</button>
+        <button class="primary-btn" data-go="waiting">提交并等待解锁</button>
+      </div>
+    </section>
+  </template>
+
+  <template id="screen-waiting">
+    <section class="screen waiting">
+      <div class="page-head compact">
+        <button class="back-btn" data-go="write">←</button>
+        <div>
+          <p class="eyebrow">等待解锁</p>
+          <h2>你的版本已提交</h2>
+        </div>
+      </div>
+
+      <div class="bubble-stage">
+        <div class="bubble bubble-left">
+          <span>你已完成</span>
+          <strong>19:42</strong>
+        </div>
+        <div class="bubble bubble-right">
+          <span>TA 正在写...</span>
+          <strong>预计剩余 14 分钟</strong>
+        </div>
+      </div>
+
+      <div class="unlock-card">
+        <p>双盲中，内容依然彼此不可见。</p>
+        <div class="timer-line">
+          <span>48 小时超时保护</span>
+          <span>剩余 31:12:08</span>
+        </div>
+        <div class="progress-bar soft"><i style="width: 35%"></i></div>
+      </div>
+
+      <button class="primary-btn full" data-go="unlock">模拟同时完成并解锁</button>
+    </section>
+  </template>
+
+  <template id="screen-unlock">
+    <section class="screen unlock">
+      <div class="unlock-scene">
+        <button class="flip-card" type="button" aria-label="点击翻面">
+          <div class="flip-side front">
+            <p>A-side</p>
+            <span class="flip-hint">点击翻面</span>
+          </div>
+          <div class="flip-side back">
+            <p>B-side</p>
+            <span class="flip-hint">再次点击</span>
+          </div>
+        </button>
+      </div>
+
+      <div class="unlock-copy">
+        <p class="eyebrow">同时解锁成功</p>
+        <h2 class="serif-title">记忆这件事，从来都不只有一个版本。</h2>
+      </div>
+
+      <button class="primary-btn full" data-go="reader">进入阅读页</button>
+    </section>
+  </template>
+
+  <template id="screen-poem-waiting">
+    <section class="screen waiting poem-waiting">
+      <div class="page-head compact">
+        <button class="back-btn" data-go="poem-write">←</button>
+        <div>
+          <p class="eyebrow">等待解锁</p>
+          <h2>你的诗句已提交</h2>
+        </div>
+      </div>
+
+      <div class="bubble-stage">
+        <div class="bubble bubble-left">
+          <span>你已完成</span>
+          <strong>19:42</strong>
+        </div>
+        <div class="bubble bubble-right">
+          <span>TA 正在写...</span>
+          <strong>预计剩余 14 分钟</strong>
+        </div>
+      </div>
+
+      <div class="unlock-card">
+        <p>双盲中，你们都还看不见对方的诗句。</p>
+        <div class="timer-line">
+          <span>48 小时超时保护</span>
+          <span>剩余 31:12:08</span>
+        </div>
+        <div class="progress-bar soft"><i style="width: 35%"></i></div>
+      </div>
+
+      <button class="primary-btn full" data-go="poem-unlock">模拟同时完成并解锁</button>
+    </section>
+  </template>
+
+  <template id="screen-poem-unlock">
+    <section class="screen unlock poem-unlock">
+      <div class="poem-unlock-card">
+        <p class="eyebrow">属于你们的诗</p>
+        <h3 class="poem-result-text">你听过月光的声音吗？<br>翻卷不息的海浪</h3>
+      </div>
+
+      <button class="primary-btn full" data-go="home">回到首页</button>
+    </section>
+  </template>
+
+  <template id="screen-reader">
+    <section class="screen reader">
+      <div class="page-head compact">
+        <button class="back-btn" data-go="home">←</button>
+        <div>
+          <p class="eyebrow">双面阅读</p>
+          <h2 class="serif-title">我们最后一次见面</h2>
+        </div>
+      </div>
+
+      <section class="reader-stage">
+        <button class="reader-flip-card" type="button" aria-label="切换版本">
+          <article class="narrative-face face-front">
+            <div class="face-label">小然的版本</div>
+            <div class="narrative-image xiaoran-image"></div>
+            <div class="timestamp">完成于 19:42，较早提交</div>
+            <p>我记得那天他其实笑着的。我们在那家常去的面馆，他说"我觉得我们不太合适"，说完低头去喝汤。我没哭，只是觉得奇怪，这么重要的话怎么是在这里说的。走出去的时候外面在下小雨，他把伞递给我，我没接。我一直觉得，那天他看起来松了口气。</p>
+            <div class="face-hint">点击卡片切换版本</div>
+          </article>
+
+          <article class="narrative-face face-back">
+            <div class="face-label">阿晗的版本</div>
+            <div class="narrative-image ahan-image"></div>
+            <div class="timestamp">完成于 20:03</div>
+            <p>我记得她先说的，说最近感觉很累。我接了一句，说我也是。然后我们就都沉默了，好像都知道说的是什么意思。我没想好要怎么开口，结果话就出来了。她走的时候我想叫她把伞带走，她没回头。我站在面馆门口等雨小一点，想起来忘了付钱，又进去结了账。</p>
+            <div class="face-hint">再次点击回到她的版本</div>
+          </article>
+        </button>
+      </section>
+
+      <section class="data-panel">
+        <div class="data-card">
+          <p class="eyebrow">重叠词汇</p>
+          <div class="word-cloud">
+            <span>月台</span>
+            <span>解释</span>
+            <span>风</span>
+            <span>看见</span>
+            <span>体面</span>
+            <span>错过</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="vote-panel">
+        <p class="eyebrow">读者反馈</p>
+        <button class="vote-btn" data-vote-group="farewell" data-vote-option="left" data-vote-label="小然的版本" data-vote-percent="58">更接近我的感受：小然的版本</button>
+        <button class="vote-btn" data-vote-group="farewell" data-vote-option="right" data-vote-label="阿晗的版本" data-vote-percent="42">更接近我的感受：阿晗的版本</button>
+        <button class="vote-btn alt" data-third-face="farewell">我来评判，写第三面</button>
+        <div class="third-face-box hidden" data-third-face-box="farewell">
+          <textarea class="third-face-input" data-third-face-input="farewell" placeholder="写下你的第三面判断..."></textarea>
+          <button class="primary-btn third-face-submit" data-third-face-submit="farewell">发布第三面</button>
+        </div>
+      </section>
+
+      <section class="comment-panel" data-comment-panel="farewell">
+        <p class="eyebrow">公共评论区</p>
+        <div class="comment">
+          <strong>@偏心读者</strong>
+          <p>重叠词里的“解释”太妙了，像两个人都在等对方先开口。</p>
+        </div>
+        <div class="comment">
+          <strong>@第三面观察员</strong>
+          <p>站她这边继续刷，系统就开始给我推更多“体面分开”的故事了。</p>
+        </div>
+      </section>
+    </section>
+  </template>
+
+  <template id="screen-reader-campus">
+    <section class="screen reader">
+      <div class="page-head compact">
+        <button class="back-btn" data-go="home">←</button>
+        <div>
+          <p class="eyebrow">双面阅读</p>
+          <h2 class="serif-title">大学第一天，我们是怎么认识的？</h2>
+        </div>
+      </div>
+
+      <section class="reader-stage">
+        <button class="reader-flip-card campus-flip-card" type="button" aria-label="切换版本">
+          <article class="narrative-face face-front">
+            <div class="face-label">小周的版本</div>
+            <div class="narrative-image xiaozhou-image"></div>
+            <div class="timestamp">完成于 18:18，较早提交</div>
+            <p>我记得她先跟我说话的。我在铺床，她突然从上铺探出头，头发乱糟糟的，抱着一个没拆封的枕头，问我："你带热水壶了吗？"眼神有点茫然，像刚睡醒。我说带了，她整个人肉眼可见地放松了，说"太好了我忘带了"。我当时就觉得这个人挺有意思，神经质的那种可爱。后来我们坐地板上吃泡面，她一边吃一边跟我讲她高中养的猫，讲了四十分钟。</p>
+            <div class="face-hint">点击卡片切换版本</div>
+          </article>
+
+          <article class="narrative-face face-back">
+            <div class="face-label">笑笑的版本</div>
+            <div class="narrative-image xiaoxiao-image"></div>
+            <div class="timestamp">完成于 18:41</div>
+            <p>我当时其实挺抗拒聊天的。进宿舍发现已经有人在了，我就默默把行李放好，想说大家保持距离也挺好。是我先开口的，问了一句热水壶，纯粹是因为我真的忘带了，不是想破冰。她好像特别好说话，我问什么答什么，我们就这样聊起来了。我以为自己会是那种和室友点头之交的人，没想到第一晚就聊到十二点。</p>
+            <div class="face-hint">再次点击回到小周的版本</div>
+          </article>
+        </button>
+      </section>
+
+      <section class="data-panel">
+        <div class="data-card">
+          <p class="eyebrow">重叠词汇</p>
+          <div class="word-cloud">
+            <span>热水壶</span>
+            <span>宿舍</span>
+            <span>上铺</span>
+            <span>泡面</span>
+            <span>第一晚</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="vote-panel">
+        <p class="eyebrow">读者反馈</p>
+        <button class="vote-btn" data-vote-group="campus" data-vote-option="left" data-vote-label="小周的版本" data-vote-percent="64">更接近我的感受：小周的版本</button>
+        <button class="vote-btn" data-vote-group="campus" data-vote-option="right" data-vote-label="笑笑的版本" data-vote-percent="36">更接近我的感受：笑笑的版本</button>
+        <button class="vote-btn alt" data-third-face="campus">我来评判，写第三面</button>
+        <div class="third-face-box hidden" data-third-face-box="campus">
+          <textarea class="third-face-input" data-third-face-input="campus" placeholder="写下你的第三面判断..."></textarea>
+          <button class="primary-btn third-face-submit" data-third-face-submit="campus">发布第三面</button>
+        </div>
+      </section>
+
+      <section class="comment-panel" data-comment-panel="campus">
+        <p class="eyebrow">公共评论区</p>
+        <div class="comment">
+          <strong>@宿舍观察员</strong>
+          <p>同一个开场，一个人记成可爱，一个人记成防备，太真实了。</p>
+        </div>
+        <div class="comment">
+          <strong>@泡面证人</strong>
+          <p>“热水壶”这个词一出现，整段关系的起点就立住了。</p>
+        </div>
+      </section>
+    </section>
+  </template>
+
+  <template id="screen-poem">
+    <section class="screen poem">
+      <div class="page-head compact">
+        <button class="back-btn" data-go="home">←</button>
+        <div>
+          <p class="eyebrow poem-kicker">双盲诗</p>
+          <h2 class="poem-slogan">Written apart. Read as one</h2>
+        </div>
+      </div>
+
+      <div class="poem-card">
+        <p>你写：<strong>“你听过月光的声音吗”</strong></p>
+        <p>TA 写：<strong>“翻卷不息的海浪”</strong></p>
+        <div class="poem-result">
+          <span>属于你们的诗</span>
+          <h3 class="poem-result-text">你听过月光的声音吗？<br>翻卷不息的海浪</h3>
+        </div>
+      </div>
+
+      <div class="cta-group sticky">
+        <button class="secondary-btn" data-go="poem-write">我要创作</button>
+        <button class="primary-btn" data-go="home">继续逛逛</button>
+      </div>
+    </section>
+  </template>
+
+  <template id="screen-poem-write">
+    <section class="screen poem-write">
+      <div class="page-head compact poem-write-head">
+        <button class="back-btn" data-go="poem">←</button>
+        <div class="poem-write-kicker">
+          <p class="eyebrow poem-kicker">双盲诗创作中</p>
+        </div>
+      </div>
+
+      <div class="poem-link-card">
+        <div>
+          <strong>邀请链接已保存</strong>
+          <p>发给 TA，一起完成这首还没见面的诗。</p>
+        </div>
+        <button class="chip-btn" data-copy="invite">复制链接</button>
+      </div>
+
+      <div class="poem-match-card">
+        <p class="serif-title">想与陌生人一起创作诗歌吗？</p>
+        <button class="chip-btn" data-random-match="true">随机匹配</button>
+      </div>
+
+      <div class="poem-editor-panel">
+        <div class="poem-time-row">
+          <div>
+            <p>你的编辑时长</p>
+            <strong>08:24</strong>
+          </div>
+          <div>
+            <p>TA 的编辑时长</p>
+            <strong>05:11</strong>
+          </div>
+        </div>
+
+        <label class="poem-editor-card">
+          <span>写下你的这一句</span>
+          <textarea id="poemInput" class="poem-textarea" placeholder="比如：你听过月光的声音吗">你听过月光的声音吗</textarea>
+        </label>
+
+        <div class="poem-safety-row">
+          <div class="rule-pill">发布前任意一方可退出</div>
+          <div class="rule-pill">不显示对方内容</div>
+        </div>
+      </div>
+
+      <div class="cta-group sticky">
+        <button class="secondary-btn" data-exit="true">退出且不发布</button>
+        <button class="primary-btn" data-go="poem-waiting">提交并等待解锁</button>
+      </div>
+    </section>
+  </template>
+
+  <template id="screen-profile">
+    <section class="screen profile">
+      <div class="profile-top">
+        <div class="profile-banner"></div>
+        <div class="profile-card">
+          <div class="avatar-ring">
+            <div class="avatar-core">另</div>
+          </div>
+          <div class="profile-meta">
+            <h2>@另说观察员</h2>
+            <p>写双面故事的人，也在收集别人没说出口的版本。</p>
+          </div>
+          <div class="profile-stats">
+            <div><strong>18</strong><span>我的发布</span></div>
+            <div><strong>63</strong><span>我的评论</span></div>
+            <div><strong>147</strong><span>我的喜欢</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="profile-tabs">
+        <button class="toggle-btn active" data-profile-tab="posts">我的发布</button>
+        <button class="toggle-btn" data-profile-tab="comments">我的评论</button>
+        <button class="toggle-btn" data-profile-tab="likes">我的喜欢</button>
+      </div>
+
+      <section class="draft-box">
+        <div class="draft-box-head">
+          <p class="eyebrow">草稿箱</p>
+          <span id="draftCount">0</span>
+        </div>
+        <div id="draftList" class="draft-list"></div>
+      </section>
+
+      <section class="profile-grid profile-panel active" data-profile-panel="posts">
+        <article class="profile-note large">
+          <span class="note-tag">双面故事</span>
+          <h3>地铁站分手现场</h3>
+          <p>“我以为那天她很冷静，后来才发现那是快碎掉之前的平静。”</p>
+        </article>
+        <article class="profile-note teal-card">
+          <span class="note-tag">第三面</span>
+          <h3>毕业旅行取消</h3>
+          <p>你站队了“谁也没把求救说清楚”的那一面。</p>
+        </article>
+        <article class="profile-note yellow-card">
+          <span class="note-tag">双盲诗</span>
+          <h3>风把沉默叠进口袋</h3>
+          <p>47 人收藏</p>
+        </article>
+      </section>
+
+      <section class="profile-list profile-panel" data-profile-panel="comments">
+        <article class="list-card">
+          <p class="eyebrow">评论于《地铁站分手现场》</p>
+          <h3>“解释”是这两边最扎心的重叠词。</h3>
+          <p>3 分钟前</p>
+        </article>
+        <article class="list-card">
+          <p class="eyebrow">评论于《毕业旅行取消》</p>
+          <h3>比爽约更难受的，是两个人都以为自己在体谅对方。</h3>
+          <p>昨天</p>
+        </article>
+      </section>
+
+      <section class="profile-grid profile-panel" data-profile-panel="likes">
+        <article class="profile-note">
+          <span class="note-tag">喜欢</span>
+          <h3>雨夜便利店</h3>
+          <p>你更偏向她的版本，系统因此推荐了更多克制型叙事。</p>
+        </article>
+        <article class="profile-note teal-card">
+          <span class="note-tag">喜欢</span>
+          <h3>婚礼前一天</h3>
+          <p>重叠词：戒指、门口、迟到</p>
+        </article>
+      </section>
+    </section>
+  </template>
+
+  <div id="confirmModal" class="modal-backdrop hidden">
+    <div class="modal-card">
+      <p class="modal-title">是否保存到草稿箱</p>
+      <div class="modal-actions">
+        <button id="saveDraftBtn" class="primary-btn">保存</button>
+        <button id="discardDraftBtn" class="secondary-btn">放弃</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="matchModal" class="modal-backdrop hidden">
+    <div class="modal-card match-card">
+      <div class="match-orb"></div>
+      <p class="modal-title">正在寻找有趣灵魂…</p>
+      <p class="match-copy">替你把一句诗，送往另一个刚好也想开口的人。</p>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden">已保存</div>
+
+  <script src="script.js"></script>
+</body>
+</html>
